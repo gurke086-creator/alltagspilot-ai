@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b5d">
+  <meta name="description" content="ALLTAGSPILOT AI – organisiert Unterstützung im Alltag.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>ALLTAGSPILOT AI</title>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="ALLTAGSPILOT AI Startseite">
+        <span class="brand-mark">A</span><span><b>ALLTAGSPILOT</b><small>AI · Gemeinsam den Alltag meistern</small></span>
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <button class="nav-item active" data-view="overview"><span>⌂</span> Übersicht</button>
+        <button class="nav-item" data-view="people"><span>♧</span> Menschen</button>
+        <button class="nav-item" data-view="tasks"><span>✓</span> Aufgaben</button>
+        <button class="nav-item" data-view="deadlines"><span>◷</span> Fristen</button>
+        <button class="nav-item" data-view="notes"><span>▤</span> Notizen</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span>🔒</span><div><b>Privat auf diesem Gerät</b><small>Demo speichert lokal im Browser.</small></div></div>
+        <small class="version">MVP · Version 0.1.0</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">A</span><b>ALLTAGSPILOT AI</b></div>
+        <div class="topbar-right"><span class="status-dot"></span><span>Dein Organisationsbereich</span></div>
+      </header>
+      <section id="app" class="content" aria-live="polite"></section>
+      <footer>ALLTAGSPILOT AI · Ein klarer Kopf für den Alltag <span>Dies ist eine Organisationshilfe, keine Rechts- oder medizinische Beratung.</span></footer>
+    </main>
+  </div>
+  <dialog id="modal" class="modal">
+    <form method="dialog" class="modal-head"><h2 id="modal-title">Neu anlegen</h2><button class="icon-btn" aria-label="Schließen">×</button></form>
+    <div id="modal-body"></div>
+  </dialog>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
